@@ -1,0 +1,307 @@
+/* ポモドーロタイマー スタイル */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+  width: 320px;
+  min-height: 420px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+.container {
+  padding: 20px;
+  transition: background 0.5s ease;
+}
+
+/* 作業モード */
+.container.work-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* 休憩モード */
+.container.break-mode {
+  background: linear-gradient(135deg, #1a2e1a 0%, #162e1e 100%);
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.pomodoro-count {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.pomodoro-count span:first-child {
+  font-weight: 700;
+  color: #ff6b6b;
+  font-size: 15px;
+}
+
+.count-label {
+  color: #aaaaaa;
+}
+
+/* モード切り替えタブ */
+.mode-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 20px;
+  gap: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #888888;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.tab-btn:hover {
+  color: #cccccc;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tab-btn.active {
+  background: rgba(255, 107, 107, 0.25);
+  color: #ff6b6b;
+}
+
+.break-mode .tab-btn.active {
+  background: rgba(107, 207, 107, 0.25);
+  color: #6bcf6b;
+}
+
+/* タイマーセクション */
+.timer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.timer-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+/* プログレスリング */
+.progress-ring {
+  width: 200px;
+  height: 200px;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__background {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.progress-ring__circle {
+  fill: none;
+  stroke: #ff6b6b;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease;
+}
+
+.break-mode .progress-ring__circle {
+  stroke: #6bcf6b;
+}
+
+/* タイマー表示 */
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#timerMinutes,
+#timerSeconds {
+  font-size: 52px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  min-width: 62px;
+  text-align: center;
+}
+
+.timer-separator {
+  font-size: 44px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: -4px;
+}
+
+/* モードラベル */
+.mode-label {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #888888;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* コントロールボタン */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.btn-primary {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  color: white;
+  box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+}
+
+.break-mode .btn-primary {
+  background: #6bcf6b;
+  box-shadow: 0 4px 20px rgba(107, 207, 107, 0.4);
+}
+
+.btn-primary:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 24px rgba(255, 107, 107, 0.55);
+}
+
+.break-mode .btn-primary:hover {
+  box-shadow: 0 6px 24px rgba(107, 207, 107, 0.55);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-primary svg {
+  width: 26px;
+  height: 26px;
+}
+
+.btn-primary .icon-play {
+  margin-left: 3px;
+}
+
+.btn-secondary {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #aaaaaa;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #dddddd;
+  transform: scale(1.07);
+}
+
+.btn-secondary:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ポモドーロインジケーター */
+.pomodoro-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.3s ease;
+}
+
+.indicator-dot.completed {
+  background: #ff6b6b;
+}
+
+.break-mode .indicator-dot.completed {
+  background: #6bcf6b;
+}
+
+.indicator-more {
+  font-size: 11px;
+  color: #888888;
+  font-weight: 600;
+}
+
+/* アニメーション */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.btn-primary.running {
+  animation: pulse 2s ease-in-out infinite;
+}
